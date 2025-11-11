@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jokenpo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main>
+        <header class="flex justify-between mb-4">
+            <h1>PEDRA PAPEL TESOURA</h1>
+            <div class="bg-dark rounded ajuda text-center flex justify-center" onclick="mostraElemento('ajuda')">
+                <h1 class="h-100">?</h1>
+            </div>
+        </header>
+
+        <section id="ajuda" class="flex gap-4 mb-8 hidden">
+            <div>
+                <h3 class="mb-1">Como funciona?</h3>
+                <p class="max-w-300">
+                    Um jogo de Pedra, Papel e Tesoura é um jogo simples onde o usuário
+                    pode jogar contra o computador.
+                    <br />
+                    <br />
+                    O objetivo do jogo é permitir que os jogadores escolham entre três
+                    opções (pedra, papel ou tesoura) e, em seguida, determinar o
+                    vencedor de acordo com as regras tradicionais.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="mb-1">Regras</h3>
+                <ul>
+                    <li>Pedra ganha de tesoura</li>
+                    <li>Papel ganha de pedra</li>
+                    <li>Tesoura ganha de papel</li>
+                    <li>Simbolos iguais são empate</li>
+                </ul>
+            </div>
+
+            <div class="container text-center rounded mb-1">
+                <header class="p-2">Fluxo</header>
+                <section class="flex justify-center items-center">
+                    <img class="hand" src="./img/help.svg" alt="Pedra papel ou tesoura" />
+                </section>
+            </div>
+        </section>
+
+        <section class="flex justify-between mb-8">
+            <div>
+                <div class="container-resultado text-center rounded mb-1">
+                    <header class="p-2">Sua escolha</header>
+                    <div class="container-img flex justify-center items-center">
+                        <img id="escolha-usuario-img" src="./img/papel.svg" alt="Imagem da escolha" />
+                    </div>
+                </div>
+                <h3 id="escolha-usuario" class="text-center hidden">Você ganhou</h3>
+            </div>
+
+            <div>
+                <div class="container-resultado text-center rounded mb-1">
+                    <header class="p-2">Computador</header>
+                    <div class="container-img flex justify-center items-center">
+                        <img id="escolha-pc-img" src="./img/papel.png" alt="Imagem da escolha" />
+                    </div>
+                </div>
+                <h3 id="escolha-pc" class="text-center hidden">O computador ganhou</h3>
+
+            </div>
+        </section>
+
+        <section>
+            <h2>Faça sua escolha</h2>
+            <div>
+                <div class="container-botoes flex gap-4 m-auto w-50 p-2 justify-center">
+                    <div class="container-botoes-escolha bg-dark flex justify-center items-center"
+                        onclick="escolher('pedra')">
+                        <img src="./img/pedra.svg" alt="" />
+                    </div>
+                    <div class="container-botoes-escolha bg-dark flex justify-center items-center"
+                        onclick="escolher('papel')">
+                        <img src="./img/papel.svg" alt="" />
+                    </div>
+                    <div class="container-botoes-escolha bg-dark flex justify-center items-center"
+                        onclick="escolher('tesoura')">
+                        <img src="./img/tesoura.png" alt="" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="flex flex-col items-end">
+            <h3>Vitórias/Derrotas</h2>
+                <h1 id="pontuacao">0/0</h1>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
